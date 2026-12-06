@@ -1,0 +1,62 @@
+ATMOSROUTE - START ON THE LAPTOP
+Snapshot: 6 December 2026
+
+Read ATMOSROUTE-LAPTOP-HANDOFF.txt first. These are transfer files, not a new
+application or an instruction to rebuild the existing project.
+
+1. DOWNLOAD AND EXTRACT
+Get AtmosRoute-Laptop-Migration-2026-12-06.zip from the private GitHub release.
+Extract it to a local project folder. The packages folder holds source,
+research and video-editing archives; deliverables holds the current APK and
+AVP. Keep directory structures when extracting the nested archives.
+
+2. RESTORE PRIVATE MATERIAL
+Copy ATMOSROUTE-MIGRATION-KEY.txt separately from the PC; it is not on GitHub.
+Install XAMPP/PHP on the laptop. From a terminal, run PHP with these arguments:
+
+  php -d memory_limit=1024M migration_crypto.php decrypt private/AtmosRoute-Private-Migration-2026-12-06.atmosenc ATMOSROUTE-MIGRATION-KEY.txt private-migration.zip
+
+Use the full path to C:/xampp/php/php.exe if php is not in PATH. The output
+must be a new filename. The helper rejects an incorrect key or modified file.
+Extract private-migration.zip outside htdocs. Do not commit decrypted files
+or the unlock key. Keep the server Firebase service-account JSON outside the
+web root. The private restore notes describe the supplied configuration.
+
+3. APPLICATION / ADMIN
+Extract packages/AtmosRoute-Source-2026-12-06.zip. Open
+AtmosRoute/settings.gradle.kts in Android Studio. Regenerate local.properties
+for the laptop SDK and restore app/google-services.json plus the relevant
+Google settings. Preserve or correctly reconfigure the signing certificate.
+Copy AtmosRoute/ATMOS_ADMIN_php to C:/xampp/htdocs/ATMOS_ADMIN_php, restore
+its private .env and correct laptop-specific paths.
+Import database/database.sql.gz from the private bundle into MySQL. Use a
+proper MySQL CLI import if phpMyAdmin's upload limit is smaller than the file.
+Do not overwrite another working laptop database without checking first.
+
+4. RESEARCH DATA / WORKERS
+Extract packages/AtmosRoute-Research-Data-2026-12-06.zip and read its restoration
+README. Configure ATMOS_NOAH_DATA_DIR and ATMOS_GIS_PYTHON for the copied NOAH
+data/interpreter, and WEATHER_ML_ROOT / TRAFFIC_ML_ROOT for the corresponding
+folders. Recreate Python environments rather than copying a Windows venv.
+Recreate only the required background tasks; decide which machine is the
+authoritative publisher to Firebase before leaving two deployments running.
+
+5. CONNECTIVITY / TESTS
+Firebase sync uses the existing cloud project and internet access. The current
+Android security configuration blocks ordinary cleartext LAN HTTP except
+its explicit loopback/emulator allowances; do not assume http://LAPTOP_IP
+will work on a physical phone. Inspect the intended HTTPS/runtime settings.
+Test login/profile saves, reports/receipts/review/publication/expiry, forecasts,
+GPS/search/navigation and offline/error handling on the actual laptop/phone.
+The existing latest APK is in deliverables; its presence is not a new build test.
+
+6. VIDEO
+The final MP4/SRT are in deliverables. Extract the AVP editing archive as a
+separate working folder and preserve its sibling work/ directories. Read its
+ARCHIVE-README.txt and project README before rendering another revision.
+
+PROMPT FOR LAPTOP CODEX
+"Read START-ON-LAPTOP.txt and ATMOSROUTE-LAPTOP-HANDOFF.txt, inspect the
+transferred files, and continue the existing AtmosRoute setup on this laptop.
+Preserve the current functions and data. Verify configuration and migration
+before changing features. Do not rebuild the app from scratch."

@@ -1,0 +1,202 @@
+ATMOSROUTE - LAPTOP CONTINUATION HANDOFF
+Prepared 6 December 2026
+
+PURPOSE
+This is a project-context summary for Codex on the owner's laptop. It is not
+a full conversation archive, a source-code backup, a database export, or a
+credentials bundle. The same user owns both computers and uses the same
+Codex account. Their current goal is to continue AtmosRoute on the laptop.
+No laptop installation, database transfer, or remote pairing has been done.
+
+PROMPT THE OWNER CAN USE ON THE LAPTOP
+"Read ATMOSROUTE-LAPTOP-HANDOFF.txt and inspect the project files I copied.
+Continue my existing AtmosRoute project. Help migrate the Android app,
+PHP admin, database and necessary services to this laptop. Preserve existing
+features and real records. Verify the actual configuration and latest files
+before changing anything. Do not rebuild the app from scratch."
+
+PROJECT
+AtmosRoute is a Philippine weather-aware navigation thesis project. Main
+features concern place search, navigation, weather along a route, road
+hazard reporting/review, and communication between an Android app and an
+admin website. The user values simple familiar controls, a prominent map,
+readable weather icons and alerts, reliable search across the Philippines,
+and actual working features. Do not invent current incidents, traffic data,
+forecasts, coordinates, model accuracy, or verification results.
+
+EXISTING PC PATHS
+Workspace:
+  C:/Users/User/Documents/Codex/2026-10-07/can-x20
+Android/project root:
+  outputs/AtmosRoute/
+Live XAMPP admin:
+  C:/xampp/htdocs/ATMOS_ADMIN_php
+Admin source:
+  outputs/AtmosRoute/ATMOS_ADMIN_php
+Admin delivery mirror:
+  outputs/AtmosRoute/backend-additions/ATMOS_ADMIN_php
+These paths describe the PC. Resolve new paths on the laptop.
+
+ANDROID - VERIFIED FROM CURRENT FILES
+Open outputs/AtmosRoute/settings.gradle.kts as the Android Studio project.
+app/build.gradle.kts currently declares applicationId com.atmosroute.cs,
+versionName 2.17.0 and versionCode23, Java17 compatibility and compileSDK37.
+The existing build at app/build/outputs/apk/debug/app-debug.apk has matching
+metadata dated18November2026. The APK at the top of outputs is older.
+The user wants Kotlin application logic and XML layouts retained.
+
+Configuration entrypoints to inspect without printing secret values:
+- app/google-services.json: existing Firebase Android application.
+- local.properties: laptop-specific Android SDK path; may reference an
+  external secrets file using atmos.googleSecretsFile.
+- secrets.properties or the external configured secrets file; Gradle also
+  supports ATMOS_GOOGLE_MAPS_API_KEY.
+- Gradle settings atmos.backendUrl, atmos.routingUrl, atmos.geocodingUrl,
+  atmos.weatherUrl and atmos.mapStyleUrl.
+- core/AppSettings.kt and SettingsActivity.kt: runtime service overrides.
+Preserve the original signing certificate/debug keystore for in-place app
+updates, or configure the new certificate fingerprints with the relevant
+Firebase/Google registrations and account for signature compatibility.
+
+Inspect and reuse the existing repositories/view models/services:
+GeocodingRepository, PhilippineSearch, PlaceSearchViewModel, MapViewModel,
+RoutingRepository, WeatherRepository, HazardRepository, PredictionRepository,
+RouteIntelligenceRepository, NavigationForegroundService.
+The conversation requested car, walking and motorcycle profiles, with a
+below400cc versus400cc-and-above motorcycle option. Preserve existing
+implemented behavior; inspect and test it rather than assuming completion.
+Authentication, profiles, consent, settings, saved places and search history
+must be preserved. The user previously requested removal of guest access.
+
+NETWORK / FIREBASE
+The app and admin use the existing Firebase project, including Realtime
+Database. Cloud Firebase data stays with that project when computers change.
+Existing profile/report/hazard synchronization is internet-based. Sharing a
+Wi-Fi network is relevant to an optional direct local backend connection,
+not a requirement for cloud Firebase synchronization.
+Important: current app/src/main/res/xml/network_security_config.xml permits
+cleartext only for localhost,127.0.0.1 and emulator10.0.2.2. Do not simply
+configure a physical phone to call http://LAPTOP_IP and assume it works.
+Use the intended configured HTTPS transport for phone access and validate
+actual backend URLs, connectivity and Firebase rules.
+
+ADMIN / DATABASE
+The live installation uses XAMPP Apache/PHP and MySQL/MariaDB. A fresh logical
+MySQL export is needed for migration; copying PHP files does not copy records.
+Copy the current live/source code and reconcile intended differences, rather
+than trusting the old source ZIP alone. Preserve active report lifecycles,
+review history, photos, data provenance and outbox/receipt state.
+No fresh SQL export was created in preparing this handoff.
+
+Server configuration may contain local private references:
+- .env and FIREBASE_SERVICE_ACCOUNT_PATH.
+- WEATHER_ML_ROOT and TRAFFIC_ML_ROOT for private datasets/model artifacts.
+- ATMOS_REPORT_PHOTO_DIR for report photos.
+Transfer required private files securely and correct laptop paths. Keep the
+Firebase service-account private key outside htdocs and out of source control.
+Do not ask the user to paste private keys or passwords into the conversation.
+
+BACKGROUND WORKERS / PYTHON
+- scripts/mobile_sync.php --loop; documented Windows task
+  AtmosRoute-MobileBridge. scripts/Start-MobileBridge.ps1 is a launcher.
+- scripts/weather_ml_worker.php --loop; documented Windows task
+  AtmosRoute-WeatherWorker.
+- atmos-ml/weather_pipeline.py and atmos-ml/weather_requirements.txt:
+  weather-model pipeline. Recreate its virtual environment; inspect and
+  update WEATHER_ML_PYTHON, WEATHER_ML_SCRIPT and WEATHER_ML_ROOT.
+- atmos-ml/app.py and atmos-ml/requirements.txt: separate legacy/experimental
+  Flask ML API, documented port5000. Do not assume it is necessary or trained.
+- services/google-geocoding/README.md describes an optional bridge delivered
+  but not activated. Do not assume it is running or required.
+For cutover, choose one authoritative admin/worker deployment for publishing
+to the shared Firebase project; avoid accidentally running duplicate publishers.
+
+LATEST VERIFIED ADMIN UPDATE - 1 DECEMBER 2026
+Shared graphite/charcoal glass appearance, blue actions and teal highlights
+was deployed across rendered admin pages. Desktop has a compact expandable
+navigation rail; mobile uses one scrollable drawer. Workspace search supports
+Ctrl/Cmd+K. Motion respects reduced-motion preferences and excludes map/report
+parents from entrance transforms.
+The dashboard loads real Open-Meteo weather automatically for a selected map
+location, with7daily cards and up to168 hourly entries from the provider.
+Daily details include temperatures, rain chance/rainfall, wind/gusts/direction,
+hourly-derived humidity, feels-like range, sunrise/sunset, UV and daylight
+when available. Missing measurements stay unavailable.
+Automatic forecast refresh runs every10minutes while the dashboard is visible,
+and resumes on visibility/reconnection. This is separate from the durable
+experimental weather-model worker. It is not a continuous server forecast job.
+Dated saved/cached forecasts are marked with source and update/validity times.
+Map weather icons can select a location's detailed forecast.
+Fixed navigation wrapping and the partially blank basemap after viewport resize.
+
+Verification artifacts for that update:
+  work/admin-glass-20261201/DELIVERY-NOTES.txt
+  work/admin-glass-20261201/deployed-final.json
+  work/admin-glass-20261201/php-page-syntax-final.json
+  work/admin-glass-20261201/dom-contract-final.json
+  work/admin-glass-20261201/qa/
+At that update18PHP pages passed syntax, original DOM IDs were preserved,
+weather/forecast/report/map regressions passed, and browser checks covered
+forecast selection, map icon selection, report-map/pin dragging and desktop/
+mobile layouts. The unsaved test report was cancelled. These are dated checks,
+not proof the new laptop deployment or every historic feature already works.
+
+THESIS / DATA HONESTY
+The owner supplied PAGASA/DOST RIDF PDFs and a Rizal flood-susceptibility map,
+plus ProjectNOAH ZIP datasets. Inspect actual imported files and provenance;
+do not infer import, validation, training or approval from their presence.
+RIDF references and susceptibility maps are not dated traffic-speed labels
+or confirmation of present road flooding. Historical weather reanalysis,
+provider forecasts, mapped susceptibility, community corroboration and
+admin-verified incidents must remain distinct. Five independent reports was
+proposed for community corroboration; that must not automatically mean
+admin verification or confirmed truth.
+Broader requested work includes user photo reports, evidence checks, offline
+queues, admin verification, expiry/clearance, route warnings/alternatives,
+weather/temperature/typhoon layers and offline fallback. Inspect real code
+and tests to establish each feature's present status; the planning list alone
+is not evidence that all these features were completed.
+
+AVP - LATEST DELIVERY, 4 DECEMBER 2026
+  outputs/AtmosRoute-AVP-Cinematic-5min.mp4
+  outputs/AtmosRoute-AVP-Cinematic-5min.srt
+  outputs/AtmosRoute-AVP-Cinematic-Editing-Files.zip
+  work/avp-cinematic-20261204/
+The latest video is300seconds,9000frames,1920x1080 at30fps. New animation,
+image-plane transitions, route/weather checkpoint motion, actual interface
+closeups and transition sounds were added. All1547retained road frames and
+1077team frames matched previous checked conforms at unchanged positions.
+Protected original PCM was identical; narration473words/53cues was preserved
+at1x. Complete decode passed. Audio measured-16.1LUFS/-2.9dBTP; no listening
+review was performed. Actual encoded frames and playback passages were sampled.
+The source project references sibling AVP folders and licensed stock; read its
+README.txt before relocating it. The user wants riding/phone footage and team
+introductions with original audio retained in future edits.
+
+OBSOLETE DELIVERABLE WARNING
+Existing top-level AtmosRoute-Android.zip and AtmosRoute-PHP-Admin.zip date
+from5November2026 and precede later source/admin changes. The top-level
+AtmosRoute-debug.apk dates from4November and is older than the nested build.
+Use inspected current source and build metadata, not filenames alone.
+
+MIGRATION ORDER TO VERIFY ON THE LAPTOP
+1. Back up and copy current project/admin code and required private assets.
+2. Install compatible Android/XAMPP/Python prerequisites; correct SDK paths.
+3. Import a fresh SQL export; configure private files and Firebase references.
+4. Recreate required Python environments and appropriate background tasks.
+5. Configure backend transport and signing/API restrictions for the laptop.
+6. Check login/profile persistence, app report -> admin receipt -> review ->
+   Firebase publication -> app receipt -> route warning/alternative -> expiry.
+   Use clearly identified test data and remove/cancel tests appropriately.
+7. Recheck location/search, route forecasts, GPS permissions, denied/offline
+   states, Android build/install and actual phone connectivity.
+Do not certify100percent completion or validated ML accuracy without evidence.
+
+USEFUL EXISTING DOCS
+outputs/AtmosRoute/ATMOS_ADMIN_php/WEATHER-ML-SETUP.md
+outputs/AtmosRoute/ATMOS_ADMIN_php/TRAFFIC-STUDY-SETUP.md
+outputs/AtmosRoute/ATMOS_ADMIN_php/CONNECTION-SETUP.md
+outputs/AtmosRoute/ATMOS_ADMIN_php/HAZARD-ALERTS-SETUP.md
+outputs/AtmosRoute/ATMOS_ADMIN_php/DEPLOYMENT_CHECKLIST.md
+Some older docs describe previous app versions. Current code, current build
+metadata, dated verification artifacts and the owner's actual task take priority.

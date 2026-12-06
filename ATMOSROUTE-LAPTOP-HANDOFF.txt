@@ -200,3 +200,25 @@ outputs/AtmosRoute/ATMOS_ADMIN_php/HAZARD-ALERTS-SETUP.md
 outputs/AtmosRoute/ATMOS_ADMIN_php/DEPLOYMENT_CHECKLIST.md
 Some older docs describe previous app versions. Current code, current build
 metadata, dated verification artifacts and the owner's actual task take priority.
+
+
+PACKAGING ADDENDUM - 6 DECEMBER 2026
+This addendum describes the completed GitHub laptop migration package. The
+earlier statement that no fresh SQL export was created describes the state
+before packaging, when this context handoff was first written. A fresh MySQL
+logical export HAS NOW BEEN PACKAGED. After decrypting the private migration
+envelope, the supplied export is database/database.sql.gz in private-migration.zip.
+The encrypted envelope is private/AtmosRoute-Private-Migration-2026-12-06.atmosenc
+in the full migration download. The unlock key is transferred separately and
+is not stored in the repository or release. Use START-ON-LAPTOP.txt for the
+decryption and restoration procedure. Another PC export is only needed if
+you intentionally want changes made after the supplied snapshot.
+
+Paths beginning outputs/ or work/ in the earlier sections identify historical
+PC workspace locations. The current full download instead uses packages/ for
+the nested source, research-data and AVP editing archives; deliverables/ holds
+the selected APK and final MP4/SRT. The source ZIP extracts to AtmosRoute/.
+Preserve those nested archive layouts and follow START-ON-LAPTOP.txt plus the
+included private/research restoration notes for the new laptop paths.
+The earlier APK/build and AVP paths describe PC evidence, not missing files
+that must be recreated before using the supplied migration package.
